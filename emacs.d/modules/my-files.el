@@ -1,5 +1,8 @@
 ;;; my-files.el --- Files, recent files, Ibuffer and Dired -*- lexical-binding: t; -*-
 
+;; Load the built-in remote file handler so /ssh:... paths work from startup.
+(require 'tramp)
+
 ;;; Files
 (use-package files
   :bind

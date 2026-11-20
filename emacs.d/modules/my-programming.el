@@ -176,13 +176,7 @@
   :ensure t
   :pin "melpa"
   :commands (minitest-mode minitest-enable-appropriate-mode)
-  :bind
-  (:map minitest-mode-map
-        ("v" . minitest-verify)
-        ("s" . minitest-verify-single)
-        ("a" . minitest-verify-all)
-        ("r" . minitest-rerun)
-        ("t" . minitest-toggle-test-and-target))
+
   :custom
   (minitest-keymap-prefix (kbd "C-c t"))
   :init

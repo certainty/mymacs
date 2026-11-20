@@ -77,8 +77,6 @@
   :init
   (vc-auto-revert-mode 1)
   :config
-  (when (string-equal system-type "darwin")
-    (setopt vc-git-program "/opt/homebrew/bin/git"))
   (with-eval-after-load 'vc-git
     (advice-add 'vc-git--pushpull :around
                 #'my/vc-git-close-successful-pushpull)))
