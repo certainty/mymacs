@@ -3,6 +3,13 @@
 ;;; Editing
 
 (use-package emacs)
+
+(use-package subword
+  :bind
+  (:map my/text-prefix-map
+        ("f" . subword-forward)
+        ("b" . subword-backward)))
+
 (defun my/match-pair ()
   "Jump to the matching delimiter or string boundary."
   (interactive)

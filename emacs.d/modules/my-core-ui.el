@@ -76,7 +76,6 @@
   (global-hl-line-mode -1)
   (repeat-mode)
   (delete-selection-mode)
-  (global-subword-mode)
   (save-place-mode)
 
   ;; mouse
