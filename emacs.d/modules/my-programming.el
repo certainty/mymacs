@@ -118,6 +118,9 @@
   :bind
   (:map my/leader-map
         ("D" . flymake-show-project-diagnostics))
+  (:map my/errors-prefix-map
+        ("n" . flymake-goto-next-error)
+        ("p" . flymake-goto-prev-error))
   (:map flymake-mode-map
         ("M-n" . flymake-goto-next-error)
         ("M-p" . flymake-goto-prev-error))

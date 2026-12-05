@@ -65,6 +65,10 @@
 
 ;;; Org setup
 (use-package org
+  :bind
+  (:map org-mode-map
+        ("M-n" . org-next-item)
+        ("M-p" . org-previous-item))
   :custom
   (org-hide-leading-stars nil)
   (org-indent-mode-turns-on-hiding-stars nil)
