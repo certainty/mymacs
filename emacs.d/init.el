@@ -128,4 +128,4 @@ Each entry is a cons cell of the form (DESCRIPTION . URL)."
 (require 'my-notes)
 (require 'my-tasks)
 (require 'my-programming)
-(require 'my-ai)
+;(require 'my-ai)

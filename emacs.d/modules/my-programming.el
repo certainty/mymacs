@@ -87,7 +87,9 @@
   (add-to-list 'eglot-server-programs
                '(gpr-ts-mode "alr" "exec" "ada_language_server" "--language-gpr"))
   (add-to-list 'eglot-server-programs
-               '(swift-ts-mode "sourcekit-lsp")))
+               '(swift-ts-mode "sourcekit-lsp"))
+  (add-to-list 'eglot-server-programs
+               '(nim-mode "nimlangserver")))
 
 ;;; snippets
 ;; these also act as a provider for eglot
@@ -447,19 +449,18 @@
   :pin "nongnu"
   :hook (adoc-mode . flymake-mode))
 
+;;; Nim lang
+(use-package nim-mode
+  :ensure t
+  :pin "melpa"
+  :hook (nim-mode . eglot-ensure))
+
 ;;; Lisp in general
 (use-package zoutline
   :ensure t
   :pin "melpa")
 
 (use-package hydra
-  :ensure t
-  :pin "melpa")
-
-(use-package lispy
-  :hook
-  (lisp-mode . lispy-mode)
-  (emacs-lisp-mode . lispy-mode)
   :ensure t
   :pin "melpa")
 
