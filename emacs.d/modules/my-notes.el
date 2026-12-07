@@ -149,7 +149,7 @@
     (let ((directory (expand-file-name my/notes-directory)))
       (make-directory directory t)
       directory))
-
+  ;; FIXME: since those functions are interactive they should start with + instead of my/
   (defun my/notes-denote-new ()
     "Create a Denote note in `denote-directory'."
     (interactive)

@@ -11,7 +11,8 @@
         ("p" . project-switch-project)
         ("j" . my/notes-capture-project)
         ("J" . my/notes-project-open)
-        ("C-j" . my/notes-project-select))
+        ("C-j" . my/notes-project-select)
+        ("R" . +project-revert-all-buffers))
   (:map goto-map
         ("f" . project-find-file)
         ("P" . project-switch-project))
@@ -20,6 +21,17 @@
   :custom
   (project-vc-extra-root-markers '(".project.el"))
   :preface
+  (defun +project-revert-all-buffers ()
+    "Revert all file-visiting buffers belonging to the current project."
+    (interactive)
+    (let ((project (project-current t)))
+      (dolist (buffer (project-buffers project))
+        (with-current-buffer buffer
+          (when (and buffer-file-name
+                     (file-exists-p buffer-file-name))
+            (revert-buffer nil nil))))
+      (message "Project buffers reverted.")))
+
   (defun +project-find-symbol ()
     "Search for symbol under point in whole project"
     (interactive)
