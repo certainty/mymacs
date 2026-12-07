@@ -1,5 +1,13 @@
 ;;; my-tools.el --- various tools -*- lexical-binding: t; -*-
 
+(use-package docker
+  :ensure t
+  :pin "melpa"
+  :commands (docker)
+  :bind
+  (:map my/leader-map
+        ("c" . docker)))
+
 ;;;; terminal
 (use-package clipetty
   :ensure t

@@ -67,8 +67,8 @@
 (use-package org
   :bind
   (:map org-mode-map
-        ("M-n" . org-next-item)
-        ("M-p" . org-previous-item))
+        ("M-n" . org-next-visible-heading)
+        ("M-p" . org-previous-visible-heading))
   :custom
   (org-hide-leading-stars nil)
   (org-indent-mode-turns-on-hiding-stars nil)
