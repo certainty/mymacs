@@ -149,6 +149,7 @@
     (let ((directory (expand-file-name my/notes-directory)))
       (make-directory directory t)
       directory))
+  
   (defun +notes-denote-new ()
     "Create a Denote note in `denote-directory'."
     (interactive)

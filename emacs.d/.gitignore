@@ -5,3 +5,4 @@ auto-save-list
 /eln-cache/
 /transient/
 .cache/
+.org-id-locations
