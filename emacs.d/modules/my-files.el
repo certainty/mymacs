@@ -31,7 +31,7 @@
   :bind
   (:map my/open-prefix-map
         ("l" . +links-bookmarks))
-  (:map my/repository-prefix-map
+  (:map my/git-prefix-map
         ("r" . +links-project-repository)
         ("p" . +links-current-branch-pull-request)
         ("P" . +links-project-pull-requests)

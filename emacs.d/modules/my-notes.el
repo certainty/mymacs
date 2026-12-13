@@ -32,7 +32,7 @@
                         (plist-get info :root)))))
     file))
 
-(defun my/notes-capture-project ()
+(defun +notes-capture-project ()
   "Capture a top-level note in the current project note."
   (interactive)
   (let* ((info (my/notes--project-note-info))
@@ -40,7 +40,7 @@
           (my/notes--ensure-project-note info)))
     (org-capture nil "p")))
 
-(defun my/notes-project-open ()
+(defun +notes-project-open ()
   "Open the note for the current project, if it exists."
   (interactive)
   (let* ((info (my/notes--project-note-info))
@@ -49,7 +49,7 @@
         (find-file file)
       (user-error "No project note exists for %s" (plist-get info :name)))))
 
-(defun my/notes-project-select ()
+(defun +notes-project-select ()
   "Choose and open a project note from the projects notes directory."
   (interactive)
   (let* ((directory (expand-file-name
@@ -135,12 +135,12 @@
 
   :bind
   (:map my/notes-prefix-map
-        ("j" . my/notes-capture)
-        ("n" . my/notes-denote-new)
-        ("J" . my/notes-open-scratch)
-        ("e" . my/notes-dired)
-        ("f" . my/notes-find-file)
-        ("/" . my/notes-ripgrep))
+        ("j" . +notes-capture)
+        ("n" . +notes-denote-new)
+        ("J" . +notes-open-scratch)
+        ("e" . +notes-dired)
+        ("f" . +notes-find-file)
+        ("/" . +notes-ripgrep))
 
   :config
 
@@ -149,36 +149,35 @@
     (let ((directory (expand-file-name my/notes-directory)))
       (make-directory directory t)
       directory))
-  ;; FIXME: since those functions are interactive they should start with + instead of my/
-  (defun my/notes-denote-new ()
+  (defun +notes-denote-new ()
     "Create a Denote note in `denote-directory'."
     (interactive)
     (my/notes--ensure-directory)
     (call-interactively #'denote))
 
 ;;; Notes navigation
-  (defun my/notes-capture ()
+  (defun +notes-capture ()
     "Capture an Org note to the default scratch file."
     (interactive)
     (my/notes--ensure-directory)
     (org-capture nil "n"))
 
-  (defun my/notes-open-scratch ()
+  (defun +notes-open-scratch ()
     "Open the default Org scratch file."
     (interactive)
     (find-file (expand-file-name "scratch.org" (my/notes--ensure-directory))))
 
-  (defun my/notes-dired ()
+  (defun +notes-dired ()
     "Open the Org notes directory in Dired."
     (interactive)
     (dired (my/notes--ensure-directory)))
 
-  (defun my/notes-find-file ()
+  (defun +notes-find-file ()
     "Find a file in the Org notes directory with Consult."
     (interactive)
     (find-file (my/notes--ensure-directory)))
 
-  (defun my/notes-ripgrep ()
+  (defun +notes-ripgrep ()
     "Search the Org notes directory with Consult ripgrep."
     (interactive)
     (consult-ripgrep (my/notes--ensure-directory))))

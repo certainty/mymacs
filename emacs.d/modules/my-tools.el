@@ -6,7 +6,7 @@
   :commands (docker)
   :bind
   (:map my/leader-map
-        ("c" . docker)))
+        ("D" . docker)))
 
 ;;;; terminal
 (use-package clipetty
@@ -24,8 +24,8 @@
   :ensure t
   :pin "melpa"
   :bind
-  (:map my/leader-map
-        ("$" . vterm-toggle))
+  (:map my/open-prefix-map
+        ("t" . vterm-toggle))
   :custom
   (vterm-toggle-scope 'project)
   (vterm-toggle-project-root t)

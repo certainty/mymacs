@@ -11,10 +11,10 @@
   (org-mode . my/org-mode-autosave-hook)
   :bind
   (:map my/task-prefix-map
-        ("t" . my/tasks-agenda)
+        ("t" . +tasks-agenda)
         ("T" . org-agenda)
-        ("x" . my/tasks-capture)
-        ("e" . my/tasks-open-file))
+        ("x" . +tasks-capture)
+        ("e" . +tasks-open-file))
   (:map org-read-date-minibuffer-local-map
         ("C-f" . (lambda () (interactive) (org-eval-in-calendar '(calendar-forward-day 1))))
         ("C-b" . (lambda () (interactive) (org-eval-in-calendar '(calendar-backward-day 1))))
@@ -77,19 +77,19 @@
     (make-directory org-directory t)
     (expand-file-name my/org-tasks-file org-directory))
 
-  (defun my/tasks-agenda ()
+  (defun +tasks-agenda ()
     "Open the custom task overview agenda."
     (interactive)
     (my/tasks--file)
     (org-agenda nil "v"))
 
-  (defun my/tasks-capture ()
+  (defun +tasks-capture ()
     "Capture a task in the single task file."
     (interactive)
     (my/tasks--file)
     (org-capture nil "t"))
 
-  (defun my/tasks-open-file ()
+  (defun +tasks-open-file ()
     "Open the single task file."
     (interactive)
     (find-file (my/tasks--file))))

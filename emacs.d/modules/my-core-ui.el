@@ -5,15 +5,16 @@
   (:map mymacs-mode-map
         ("C-g" . +escape-dwim)
         ("M-D" . backward-kill-sexp)
-        ("C-o" . my/open-line-above-indented)
-        ("M-<backspace>" . my/backward-kill-line)
+        ("C-o" . +open-line-above-indented)
+        ("M-<backspace>" . +backward-kill-line)
         ("M-z" . zap-up-to-char)
         ("C-^" . just-one-space)
         ("<f5>" . display-line-numbers-mode)
         ("<f6>" . toggle-frame-maximized))
-  (:map my/leader-map
+  (:map my/editing-prefix-map
         ("<" . indent-rigidly-left-to-tab-stop)
-        (">" . indent-rigidly-right-to-tab-stop))
+        (">" . indent-rigidly-right-to-tab-stop)
+        ("=" . prog-indent-sexp))
   (:map goto-map
         ("n" . nil)
         ("p" . nil))
@@ -52,14 +53,14 @@
      (t
       (keyboard-quit))))
 
-  (defun my/open-line-above-indented ()
+  (defun +open-line-above-indented ()
     (interactive)
     (forward-line -1)
     (end-of-line)
     (insert "\n")
     (indent-according-to-mode))
 
-  (defun my/backward-kill-line ()
+  (defun +backward-kill-line ()
     "Kills the whole line backwards starting from point"
     (interactive)
     (let ((curr (point)))
@@ -129,7 +130,7 @@
       :default-weight ,my/font-weight
       :default-height ,(+ my/font-height 30))))
   :config
-  (defun my/toggle-font-preset ()
+  (defun +toggle-font-preset ()
     "Toggle between the everyday and pairing font presets."
     (interactive)
     (fontaine-set-preset

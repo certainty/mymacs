@@ -6,11 +6,11 @@
 
 (use-package subword
   :bind
-  (:map my/text-prefix-map
+  (:map my/editing-prefix-map
         ("f" . subword-forward)
         ("b" . subword-backward)))
 
-(defun my/match-pair ()
+(defun +match-pair ()
   "Jump to the matching delimiter or string boundary."
   (interactive)
   (let ((after (char-after))
@@ -30,9 +30,9 @@
 (use-package emacs
   :bind
   (:map goto-map
-        ("%" . my/match-pair))
+        ("%" . +match-pair))
   (:map mymacs-mode-map
-        ("C-%" . my/match-pair)
+        ("C-%" . +match-pair)
         ("C-M-^" . join-line)))
 
 ;;;; handling pairs (quotes, parens, etc.)
@@ -70,7 +70,10 @@
   :bind
   (:map my/leader-map
         ("C-i" . change-inner)
-        ("C-o" . change-outer)))
+        ("C-o" . change-outer))
+  (:map my/editing-prefix-map
+        ("i" . change-inner)
+        ("o" . change-outer)))
 
 ;; (use-package paredit
 ;;   :hook
@@ -100,15 +103,15 @@
   :commands (iedit-mode)
   :pin "melpa"
   :bind
-  (:map my/leader-map
-        ("C-;" . iedit-mode)))
+  (:map my/editing-prefix-map
+        ("e" . iedit-mode)))
 
 (use-package substitute
   :ensure t
   :bind
-  (:map my/leader-map
-        ("C-s" . substitute-target-in-defun)
-        ("s" . substitute-target-in-buffer))
+  (:map my/editing-prefix-map
+        ("s" . substitute-target-in-defun)
+        ("S" . substitute-target-in-buffer))
   :custom
   (substitute-fixed-letter-case t)
   :config

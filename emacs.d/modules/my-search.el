@@ -2,7 +2,7 @@
 
 
 ;;; Search
-(defun my/consult-ripgrep ()
+(defun +consult-ripgrep ()
   "Search with ripgrep, using the active region as the initial query."
   (interactive)
   (consult-ripgrep nil
@@ -35,10 +35,14 @@
   (:map my/leader-map
         ("b" . consult-project-buffer)
         ("B" . consult-buffer)
+        ("/" . +consult-ripgrep))
+  (:map my/search-prefix-map
+        ("/" . +consult-ripgrep)
+        ("g" . consult-git-grep)
         ("i" . consult-imenu)
-        ("I" . consult-imenu-multi)
-        ("/" . my/consult-ripgrep)
-        ("d" . consult-flymake))
+        ("I" . consult-imenu-multi))
+  (:map my/diagnostics-prefix-map
+        ("f" . consult-flymake))
   (:map my/open-prefix-map
         ("o" . consult-recent-file))
   (:map goto-map
@@ -46,11 +50,10 @@
         ("o" . consult-recent-file)
         ("r" . consult-bookmark)
         ("i".  consult-imenu)
-        ("m" . consult-mark)
-        ("d" . consult-flymake))
+        ("m" . consult-mark))
   (:map search-map
-        ("/" . my/consult-ripgrep)
-        ("v" . consult-git-grep))
+        ("/" . +consult-ripgrep)
+        ("g" . consult-git-grep))
   :config
   (with-eval-after-load 'outline
     (keymap-set outline-minor-mode-map "C-c O" #'consult-outline)))

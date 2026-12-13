@@ -49,20 +49,19 @@
         ("M-i" . icomplete-fido-exit)))
 
 ;;;; In-buffer completion
-(use-package corfu
-  :ensure t
-  :demand t
-  :bind
-  (:map corfu-map
-        ("C-g" . corfu-quit)
-        ("C-y" . corfu-insert))
+(use-package completion-preview
   :custom
-  (corfu-auto t)
-  (global-corfu-minibuffer nil)
+  (completion-preview-minimum-symbol-length 1)
   :init
   (setq-default abbrev-mode t)
   :config
-  (global-corfu-mode 1))
+  (global-completion-preview-mode 1)
+  (keymap-set completion-preview-active-mode-map
+              "C-y" #'completion-preview-insert)
+  (keymap-set completion-preview-active-mode-map
+              "M-n" #'completion-preview-next-candidate)
+  (keymap-set completion-preview-active-mode-map
+              "M-p" #'completion-preview-prev-candidate))
 
 (provide 'my-completion)
 ;;; my-completion.el ends here

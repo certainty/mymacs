@@ -116,11 +116,10 @@
 ;;;; diagnostics
 (use-package flymake
   :bind
-  (:map my/leader-map
-        ("D" . flymake-show-project-diagnostics))
-  (:map my/errors-prefix-map
+  (:map my/diagnostics-prefix-map
         ("n" . flymake-goto-next-error)
-        ("p" . flymake-goto-prev-error))
+        ("p" . flymake-goto-prev-error)
+        ("l" . flymake-show-project-diagnostics))
   (:map flymake-mode-map
         ("M-n" . flymake-goto-next-error)
         ("M-p" . flymake-goto-prev-error))
@@ -413,15 +412,15 @@
   (swift-ts-mode . apheleia-mode)
   :bind
   (:map swift-ts-mode-map
-        ("C-c b" . my/swift-build)
-        ("C-c t" . my/swift-test)
-        ("C-c x" . my/swift-run)
-        ("C-c f" . my/swift-format-buffer))
+        ("C-c b" . +swift-build)
+        ("C-c t" . +swift-test)
+        ("C-c x" . +swift-run)
+        ("C-c f" . +swift-format-buffer))
   :config
-  (defun my/swift-build () "Run Swift Package Manager build." (interactive) (compile "swift build"))
-  (defun my/swift-test () "Run Swift Package Manager tests." (interactive) (compile "swift test"))
-  (defun my/swift-run () "Run the Swift Package Manager executable." (interactive) (compile "swift run"))
-  (defun my/swift-format-buffer ()
+  (defun +swift-build () "Run Swift Package Manager build." (interactive) (compile "swift build"))
+  (defun +swift-test () "Run Swift Package Manager tests." (interactive) (compile "swift test"))
+  (defun +swift-run () "Run the Swift Package Manager executable." (interactive) (compile "swift run"))
+  (defun +swift-format-buffer ()
     "Format the current Swift buffer with swift-format."
     (interactive)
     (when (derived-mode-p 'swift-ts-mode)

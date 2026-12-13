@@ -23,22 +23,22 @@
   (let ((default-directory (project-root (project-current t))))
     (compile (concat "mise " task))))
 
-(defun my/mise-setup ()
+(defun +mise-setup ()
   "Run the mise setup task."
   (interactive)
   (my/mise-run-task "setup"))
 
-(defun my/mise-checks ()
+(defun +mise-checks ()
   "Run the mise checks task."
   (interactive)
   (my/mise-run-task "checks"))
 
-(defun my/mise-build ()
+(defun +mise-build ()
   "Run the mise build task."
   (interactive)
   (my/mise-run-task "build"))
 
-(defun my/mise-autofix ()
+(defun +mise-autofix ()
   "Run the mise autofix task."
   (interactive)
   (my/mise-run-task "autofix"))
@@ -49,10 +49,10 @@
   :pin "melpa"
   :bind
   (:map my/mise-prefix-map
-        ("s" . my/mise-setup)
-        ("c" . my/mise-checks)
-        ("b" . my/mise-build)
-        ("a" . my/mise-autofix)
+        ("s" . +mise-setup)
+        ("c" . +mise-checks)
+        ("b" . +mise-build)
+        ("a" . +mise-autofix)
         ("m" . compile))
   :config
   (global-mise-mode 1))

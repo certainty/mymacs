@@ -6,17 +6,20 @@
   (:map my/leader-map
         ("f" . project-find-file)
         ("e" . project-dired)
-        (";" . project-compile))
+        ("c" . project-compile))
   (:map my/project-prefix-map
         ("p" . project-switch-project)
-        ("j" . my/notes-capture-project)
-        ("J" . my/notes-project-open)
-        ("C-j" . my/notes-project-select)
+        ("c" . project-compile)
+        ("d" . project-dired)
+        ("j" . +notes-capture-project)
+        ("J" . +notes-project-open)
+        ("C-j" . +notes-project-select)
         ("R" . +project-revert-all-buffers))
   (:map goto-map
-        ("f" . project-find-file)
-        ("P" . project-switch-project))
+        ("f" . project-find-file))
   (:map search-map
+        ("*" . +project-find-symbol))
+  (:map my/search-prefix-map
         ("*" . +project-find-symbol))
   :custom
   (project-vc-extra-root-markers '(".project.el"))
@@ -63,8 +66,8 @@
 ;;;; vc
 (use-package vc
   :bind
-  (:map my/leader-map
-        ("v" . project-vc-dir))
+  (:map my/git-prefix-map
+        ("g" . project-vc-dir))
   :custom
   (vc-allow-rewriting-published-history 'ask)
   (vc-dir-hide-up-to-date-on-revert t)
@@ -115,8 +118,8 @@
   :pin "nongnu"
   :commands (magit-status)
   :bind
-  (:map my/leader-map
-        ("V" . magit-status))
+  (:map my/git-prefix-map
+        ("s" . magit-status))
   :custom
   (magit-display-buffer-function
    #'magit-display-buffer-same-window-except-diff-v1)
@@ -147,7 +150,7 @@
                                   'my/ediff-window-configuration)))
       (set-window-configuration configuration)))
 
-  (defun my/ediff-visible-buffers-2 ()
+  (defun +ediff-visible-buffers-2 ()
     "Run Ediff on the buffers displayed in the current frame's two windows."
     (interactive)
     (if (= (length (window-list)) 2)
@@ -155,7 +158,7 @@
           (ediff-buffers (car buffers) (cadr buffers)))
       (user-error "Can only operate on two windows")))
 
-  (defun my/ediff-visible-buffers-3 ()
+  (defun +ediff-visible-buffers-3 ()
     "Run three-way Ediff on buffers in the current frame's three windows."
     (interactive)
     (if (= (length (window-list)) 3)
