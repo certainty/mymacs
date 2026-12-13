@@ -41,8 +41,8 @@
   (eldoc-idle-delay 1000000)
   (eldoc-echo-area-use-multiline-p t)
   :bind
-  (:map prog-mode-map
-        ("C-c l h" . eldoc))
+  (:map my/localleader-map
+        ("h" . eldoc))
   :config
   (defun my/eldoc-display-manually-only (docs interactive)
     (when interactive
@@ -52,15 +52,13 @@
 (use-package eglot
   :hook (markdown-ts-mode . eglot-ensure)
   :bind
-  (:map eglot-mode-map
-        ("C-c l" . my/eglot-prefix-map))
-  (:prefix-map
-   my/eglot-prefix-map
-   :prefix "C-c l"
-   ("a" . eglot-code-actions)
-   ("r" . eglot-rename)
-   ("f" . eglot-format-buffer)
-   ("F" . eglot-format))
+  (:map prog-mode-map
+        ("C-c l" . my/localleader-map))
+  (:map my/localleader-map
+        ("x" . eglot-code-actions)
+        ("n" . eglot-rename)
+        ("f" . eglot-format-buffer)
+        ("F" . eglot-format))
 
   :custom
   (eglot-documentation-renderer 'markdown-ts-view-mode)
@@ -188,6 +186,10 @@
    "^\\*Minitest.*\\*"
    (my/bottom-window-config 'minitest-compilation-mode)))
 
+(define-prefix-command 'my/ruby-localleader-map)
+(set-keymap-parent my/ruby-localleader-map my/localleader-map)
+(keymap-set my/ruby-localleader-map "a" #'+find-alternate-file)
+
 (use-package ruby-ts-mode
   :mode ("\\.rb\\'" "Rakefile\\'" "Gemfile\\'" "\\.rake\\'" "\\.gemspec\\'" "\\.ru\\'")
   :hook
@@ -195,7 +197,7 @@
   (ruby-mode . ruby-ts-mode)
   :bind
   (:map ruby-ts-mode-map
-        ("C-c a" . +find-alternate-file)
+        ("C-c l" . my/ruby-localleader-map)
         ("C-c C-c" . ruby-send-definition)
         ("C-c C-r" . ruby-send-region)
         ("C-c C-b" . ruby-send-block)
@@ -258,6 +260,11 @@
   (mmm-add-mode-ext-class 'yaml-ts-mode nil 'gotmpl)
   (mmm-add-mode-ext-class nil "\\.gotmpl\\'" 'gotmpl))
 
+(define-prefix-command 'my/scala-localleader-map)
+(set-keymap-parent my/scala-localleader-map my/localleader-map)
+(keymap-set my/scala-localleader-map "a" #'+find-alternate-file)
+(keymap-set my/scala-localleader-map "t" #'+scala-test-only)
+
 ;;;; scala
 (use-package scala-ts-mode
   :ensure t
@@ -267,8 +274,7 @@
          (scala-ts-mode . eglot-ensure))
   :bind
   (:map scala-ts-mode-map
-        ("C-c a" . +find-alternate-file)
-        ("C-c C-t" . +scala-test-only))
+        ("C-c l" . my/scala-localleader-map))
   :preface
   (defun my/scala-eglot-setup ()
     "Disable Metals on-type formatting in Scala buffers."
@@ -400,6 +406,13 @@
   :custom
   (elixir-ts-indent-offset 2))
 
+(define-prefix-command 'my/swift-localleader-map)
+(set-keymap-parent my/swift-localleader-map my/localleader-map)
+(keymap-set my/swift-localleader-map "t" #'+swift-test)
+(keymap-set my/swift-localleader-map "b" #'+swift-build)
+(keymap-set my/swift-localleader-map "r" #'+swift-run)
+(keymap-set my/swift-localleader-map "f" #'+swift-format-buffer)
+
 ;;;; swift
 (use-package swift-ts-mode
   :ensure t
@@ -412,10 +425,7 @@
   (swift-ts-mode . apheleia-mode)
   :bind
   (:map swift-ts-mode-map
-        ("C-c b" . +swift-build)
-        ("C-c t" . +swift-test)
-        ("C-c x" . +swift-run)
-        ("C-c f" . +swift-format-buffer))
+        ("C-c l" . my/swift-localleader-map))
   :config
   (defun +swift-build () "Run Swift Package Manager build." (interactive) (compile "swift build"))
   (defun +swift-test () "Run Swift Package Manager tests." (interactive) (compile "swift test"))

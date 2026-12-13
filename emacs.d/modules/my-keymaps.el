@@ -16,6 +16,7 @@
   :doc "Task management leader submap.")
 (defvar-keymap my/diagnostics-prefix-map
   :doc "Diagnostics navigation submap.")
+(define-prefix-command 'my/localleader-map)
 
 (defvar-keymap my/window-prefix-map
   :doc "Window commands"
@@ -37,6 +38,7 @@
 (keymap-set my/leader-map "o" my/open-prefix-map)
 (keymap-set my/leader-map "p" my/project-prefix-map)
 (keymap-set my/leader-map "x" my/editing-prefix-map)
+(keymap-set my/leader-map "=" #'prog-indent-sexp)
 (keymap-set my/leader-map "s" my/search-prefix-map)
 (keymap-set my/leader-map "g" my/git-prefix-map)
 (keymap-set my/leader-map "z" #'repeat)
@@ -45,6 +47,7 @@
 (keymap-set my/leader-map "t" my/task-prefix-map)
 (keymap-set my/leader-map "d" my/diagnostics-prefix-map)
 (keymap-set my/leader-map "w" my/window-prefix-map)
+(keymap-set my/leader-map "l" my/localleader-map)
 
 ;; TODO: this does not belong here
 (keymap-set mymacs-mode-map "C-<" #'previous-buffer)

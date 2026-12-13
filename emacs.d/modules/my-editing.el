@@ -52,8 +52,8 @@
   :pin "melpa"
   :commands (embrace-add embrace-change embrace-delete embrace-commander)
   :bind
-  (:map mymacs-mode-map
-        ("C-c e" . embrace-commander)))
+  (:map my/editing-prefix-map
+        ("e" . embrace-commander)))
 
 ;;;; core editing / structural
 ;; Expreg expands regions; Easy-kill selects and kills things at point.
@@ -98,13 +98,17 @@
 ;;                ("C-(" . paredit-backward-slurp-sexp))
 ;;   :load-path "vendor")
 
+(defvar-keymap my/mc-prefix-map :doc "Multiple-cursor (iedit) entry points.")
+(keymap-set my/editing-prefix-map "m" my/mc-prefix-map)
+
 (use-package iedit
   :ensure t
-  :commands (iedit-mode)
+  :commands (iedit-mode iedit-mode-toggle-on-function)
   :pin "melpa"
   :bind
-  (:map my/editing-prefix-map
-        ("e" . iedit-mode)))
+  (:map my/mc-prefix-map
+        ("m" . iedit-mode)
+        ("f" . iedit-mode-toggle-on-function)))
 
 (use-package substitute
   :ensure t
