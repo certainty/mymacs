@@ -29,6 +29,8 @@
   :custom
   (org-agenda-files
    (list (expand-file-name my/org-tasks-file org-directory)))
+  (org-agenda-skip-scheduled-if-done t)
+  (org-agenda-skip-deadline-if-done t)
   
   (org-todo-keywords
    '((sequence "TODO(t!)" "DOING(g!)" "BLOCKED(b@)" "|"

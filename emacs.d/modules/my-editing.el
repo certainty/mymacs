@@ -64,6 +64,14 @@
         ("C-=" . expreg-expand)
         ("C--" . expreg-contract)))
 
+(use-package change-inner
+  :ensure t
+  :pin "melpa"
+  :bind
+  (:map my/leader-map
+        ("C-i" . change-inner)
+        ("C-o" . change-outer)))
+
 ;; (use-package paredit
 ;;   :hook
 ;;   (emacs-lisp-mode . paredit-mode)
