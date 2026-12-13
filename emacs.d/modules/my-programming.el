@@ -11,6 +11,8 @@
   (xref-show-definitions-function #'xref-show-definitions-buffer))
 
 ;;;; compilation mode colors
+;; FIXME: configure the subshell to make sure I inherit the correct environment?
+
 (use-package compile
   :custom
   (compilation-scroll-output 'first-error)

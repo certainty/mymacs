@@ -6,6 +6,13 @@
   (add-hook 'auto-save-hook 'org-save-all-org-buffers nil nil)
   (auto-save-mode 1))
 
+(defun my/org-agenda-skip-calendar-item ()
+  "Skip agenda entries whose TODO state is EVENT or BIRTHDAY.
+They still show up in agenda views for their scheduled day, but
+are not counted as overdue."
+  (when (member (nth 2 (org-heading-components)) '("EVENT" "BIRTHDAY"))
+    (point)))
+
 (use-package org
   :hook
   (org-mode . my/org-mode-autosave-hook)
@@ -33,7 +40,7 @@
   (org-agenda-skip-deadline-if-done t)
   
   (org-todo-keywords
-   '((sequence "TODO(t!)" "DOING(g!)" "BLOCKED(b@)" "|"
+   '((sequence "TODO(t!)" "DOING(g!)" "BLOCKED(b@)" "EVENT(e!)" "BIRTHDAY(B!)" "|"
                "DONE(d!)" "CANCELLED(c@)")))
   (org-log-done 'time)
   (org-log-into-drawer "LOGBOOK")
@@ -47,7 +54,8 @@
                    (org-agenda-skip-function
                     '(org-agenda-skip-entry-if 'scheduled 'deadline))))
        (tags-todo "DEADLINE<\"<today>\"|SCHEDULED<\"<today>\""
-                  ((org-agenda-overriding-header "Overdue")))
+                  ((org-agenda-overriding-header "Overdue")
+                   (org-agenda-skip-function #'my/org-agenda-skip-calendar-item)))
        (agenda ""
                ((org-agenda-span 1)
                 (org-deadline-warning-days 0)))
@@ -71,7 +79,7 @@
         display-buffer-alist)
 
   :config
-  
+
   (defun my/tasks--file ()
     "Return the path to the single task file, creating its directory if needed."
     (make-directory org-directory t)
