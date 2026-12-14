@@ -46,7 +46,6 @@
   :init
   (electric-pair-mode))
 
-
 (use-package embrace
   :ensure t
   :pin "melpa"
@@ -64,6 +63,13 @@
         ("C-=" . expreg-expand)
         ("C--" . expreg-contract)))
 
+(use-package easy-kill
+  :ensure t
+  :bind
+  (:map mymacs-mode-map
+        ([remap kill-ring-save] . easy-kill)
+        ([remap mark-sexp] . easy-mark)))
+
 (use-package change-inner
   :ensure t
   :pin "melpa"
@@ -75,28 +81,6 @@
         ("i" . change-inner)
         ("o" . change-outer)))
 
-;; (use-package paredit
-;;   :hook
-;;   (emacs-lisp-mode . paredit-mode)
-;;   (lisp-mode . paredit-mode)
-;;   :bind
-
-;;   (:map paredit-mode-map
-;;         ("C-c f" . paredit-forward)
-;;         ("C-c b" . paredit-backward)
-;;         ("C-c d" . paredit-forward-down)
-;;         ("C-c D" . paredit-backward-down)
-;;         ("C-c (" . paredit-wrap-sexp)
-;;         ("C-c C-)" . paredit-forward-slurp-sexp)
-;;         ("C-c C-(" . paredit-backward-slurp-sexp)
-;;         ("C-c C-l" . paredit-recenter-on-defun)
-;;         ("C-j" . nil)
-;;         ("M-s" . nil) ;; free the search map
-;;         )
-;;   (:repeat-map my/paredit-slurp-repeat-map
-;;                ("C-)" . paredit-forward-slurp-sexp)
-;;                ("C-(" . paredit-backward-slurp-sexp))
-;;   :load-path "vendor")
 
 (defvar-keymap my/mc-prefix-map :doc "Multiple-cursor (iedit) entry points.")
 (keymap-set my/editing-prefix-map "m" my/mc-prefix-map)
@@ -108,7 +92,7 @@
   :bind
   (:map my/mc-prefix-map
         ("m" . iedit-mode)
-        ("f" . iedit-mode-toggle-on-function)))
+        ("d" . iedit-mode-toggle-on-function)))
 
 (use-package substitute
   :ensure t
