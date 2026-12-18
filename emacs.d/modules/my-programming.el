@@ -89,7 +89,9 @@
   (add-to-list 'eglot-server-programs
                '(swift-ts-mode "sourcekit-lsp"))
   (add-to-list 'eglot-server-programs
-               '(nim-mode "nimlangserver")))
+               '(nim-mode "nimlangserver"))
+  (add-to-list 'eglot-server-programs
+               '(haskell-mode "haskell-language-server-wrapper" "--lsp")))
 
 ;;; snippets
 ;; these also act as a provider for eglot
@@ -236,6 +238,16 @@
           (:source ("lib")
            :test ("spec/lib" "test/lib" "test/unit" "test/system")
            :suffixes ("_spec" "_test")))))
+
+;;;; haskell
+(use-package haskell-mode
+  :ensure t
+  :pin "melpa"
+  :mode (("\\.[gh]s\\'" . haskell-mode)
+         ("\\.hsig\\'" . haskell-mode)
+         ("\\.l[gh]s\\'" . haskell-literate-mode)
+         ("\\.hsc\\'" . haskell-mode))
+  :hook (haskell-mode . eglot-ensure))
 
 ;;;; go lang
 (use-package go-ts-mode
