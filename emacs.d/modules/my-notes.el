@@ -174,9 +174,11 @@
     (dired (my/notes--ensure-directory)))
 
   (defun +notes-find-file ()
-    "Find a file in the Org notes directory with Consult."
+    "Find a file in the Org notes directory with `project-find-file'."
     (interactive)
-    (find-file (my/notes--ensure-directory)))
+    (let ((project-current-directory-override
+           (my/notes--ensure-directory)))
+      (project-find-file)))
 
   (defun +notes-ripgrep ()
     "Search the Org notes directory with Consult ripgrep."
